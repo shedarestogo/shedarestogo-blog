@@ -1181,6 +1181,46 @@ permalink: /
     .work-hero-content .btn{flex:1 1 0;width:auto;min-height:50px;
              padding:.65rem .4rem;font-size:.9rem;white-space:nowrap}
   }
+
+  /* ---------- Dec 25, full-bleed hero, kept ----------
+     Shaneice likes the hero photo full bleed, so the top photo
+     goes back to a full-screen, edge-to-edge moment even though
+     the rest of the page keeps the calmer scaled-down rhythm.
+     No margins, no rounded corners, no band under it: the desert
+     photo fills the width and the height of the screen under the
+     header, with the headline, subline, and buttons spread wider
+     and bigger across the sky to match the photo's scale. The
+     crop sits near the top of the frame so Shaneice and Victoria
+     stay low and clear below the buttons, and the pale fade
+     behind the words melts into the sky with no hard edge. */
+  .hero-banner{width:100%;max-width:none;margin:0;border-radius:0;
+             min-height:min(920px,max(760px,calc(100svh - 4rem)))}
+  .hero-bg{object-position:center 12%}
+  .hero-shade{background:linear-gradient(to bottom,
+    rgba(253,251,247,.78) 0%,rgba(253,251,247,.44) 32%,
+    rgba(253,251,247,.08) 52%,rgba(253,251,247,0) 62%)}
+  .hero-content{max-width:68rem;
+             padding:clamp(2.75rem,5.5vh,4rem) 1.5rem 0}
+  .hero-banner h1{font-size:clamp(3rem,5.4vw,4.7rem);line-height:1.02}
+  .hero-rule{width:72px;margin-top:1.25rem}
+  .hero-content .subline{font-size:clamp(1.18rem,1.9vw,1.34rem);
+             line-height:1.55;max-width:46rem;margin-top:1.1rem}
+  .hero-content .buttons{margin-top:1.5rem;gap:.9rem}
+  .hero-content .btn{min-height:56px;padding:.9rem 2.2rem;font-size:1.02rem}
+
+  @media(max-width:860px){
+    /* Full screen on phones too: the photo fills the viewport
+       under the header, words across the sky, Shaneice and
+       Victoria clear below the buttons. */
+    .hero-banner{min-height:max(720px,calc(100svh - 3.75rem))}
+    .hero-bg{object-position:42% 8%}
+    .hero-content{width:100%;max-width:100%;padding:2.25rem 1.15rem 0}
+    .hero-banner h1{font-size:clamp(2.45rem,11vw,3rem)}
+    .hero-content .subline{font-size:1.06rem;max-width:100%}
+    .hero-content .buttons{margin-top:1.3rem;gap:.6rem}
+    .hero-content .btn{flex:1 1 0;min-width:0;min-height:54px;
+             padding:.7rem .5rem;font-size:.94rem}
+  }
 </style>
 <script>(function(w,d,t,h,s,n){w.FlodeskObject=n;var fn=function(){(w[n].q=w[n].q||[]).push(arguments)};w[n]=w[n]||fn;var f=d.getElementsByTagName(t)[0];var v='?v='+Math.floor(new Date().getTime()/(120*1000))*60;var sm=d.createElement(t);sm.async=true;sm.type='module';sm.src=h+s+'.mjs'+v;f.parentNode.insertBefore(sm,f);var sn=d.createElement(t);sn.async=true;sn.noModule=true;sn.src=h+s+'.js'+v;f.parentNode.insertBefore(sn,f)})(window,document,'script','https://assets.flodesk.com','/universal','fd');</script>
 </head>
