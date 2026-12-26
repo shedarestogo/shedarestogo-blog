@@ -910,6 +910,32 @@ permalink: /
     .work-hero-content .btn{flex:1 1 0;width:auto;min-height:50px;
                padding:.65rem .4rem;font-size:.88rem;white-space:nowrap}
   }
+
+  /* ---------- Dec 25, newsletter CTA ----------
+     "Get My Email Newsletter" is the button now, not a heading:
+     the email box stays in the band, the terracotta pill under
+     it carries those words (the form script renames Flodesk's
+     own submit button, and the email fallback pill matches),
+     and the opt-in line sits quietly under the form. */
+  .insta-band.compact .eyebrow{font-size:1.65rem;margin-bottom:.3rem}
+  .insta-band.compact .news-copy p{font-size:1.02rem}
+  .insta-band.compact [id^="fd-form-"] input[type="email"],
+  .insta-band.compact [id^="fd-form-"] input[type="text"]{
+             background:#fff!important;border:0!important;
+             border-radius:999px!important;min-height:52px;
+             padding:.85rem 1.35rem!important;width:100%;
+             font-family:var(--bodyfont)!important;font-size:1rem!important;
+             color:var(--body)!important}
+  .insta-band.compact [id^="fd-form-"] button,
+  .insta-band.compact [id^="fd-form-"] input[type="submit"]{
+             width:100%;min-height:54px;padding:.9rem 1.4rem!important;
+             font-size:1.02rem!important;white-space:normal}
+  .insta-band.compact .fd-fallback .btn{width:100%}
+  .news-optin{font-size:.82rem;line-height:1.45;color:#3d2a22;
+             margin:.7rem 0 0!important;max-width:none}
+  @media(max-width:860px){
+    .news-optin{text-align:center}
+  }
 </style>
 <script>(function(w,d,t,h,s,n){w.FlodeskObject=n;var fn=function(){(w[n].q=w[n].q||[]).push(arguments)};w[n]=w[n]||fn;var f=d.getElementsByTagName(t)[0];var v='?v='+Math.floor(new Date().getTime()/(120*1000))*60;var sm=d.createElement(t);sm.async=true;sm.type='module';sm.src=h+s+'.mjs'+v;f.parentNode.insertBefore(sm,f);var sn=d.createElement(t);sn.async=true;sn.noModule=true;sn.src=h+s+'.js'+v;f.parentNode.insertBefore(sn,f)})(window,document,'script','https://assets.flodesk.com','/universal','fd');</script>
 </head>
@@ -1088,7 +1114,6 @@ permalink: /
       <div class="insta-band compact">
         <div class="news-copy">
           <p class="eyebrow">Join the crew</p>
-          <h2>Get My Email Newsletter</h2>
           <p>Trip ideas I don&rsquo;t always share on social, first dibs on group trips,
              my favorite gear recs, and the real costs behind the adventures.</p>
         </div>
@@ -1096,10 +1121,11 @@ permalink: /
           <div id="fd-form-6b2ebc3577121fdd4cab257e"></div>
           <p class="fd-loading" aria-hidden="true"><span class="fd-dot"></span>Opening signup&hellip;</p>
           <div class="fd-fallback">
-            <a class="btn btn-primary" href="mailto:hello@shedarestogo.com?subject=Add%20me%20to%20the%20newsletter">Add Me to the Newsletter</a>
+            <a class="btn btn-primary" href="mailto:hello@shedarestogo.com?subject=Add%20me%20to%20the%20newsletter">Get My Email Newsletter</a>
             <p>Tap above and I&rsquo;ll add you to the newsletter myself.</p>
             <button type="button" class="fd-retry">Try the signup form again</button>
           </div>
+          <p class="news-optin">By subscribing, you agree to receive periodic marketing emails and updates.</p>
         </div>
       </div>
     </div>
@@ -1293,7 +1319,8 @@ permalink: /
       /* Trip Planner: deferred until the Get Planner button opens
          its panel, so Flodesk renders into a visible container. */
       { formId: '6b2ebd27807f08e5913d2a95', deferred: true },
-      { formId: '6b2ebc3577121fdd4cab257e' }
+      /* Newsletter: its submit pill carries the CTA words. */
+      { formId: '6b2ebc3577121fdd4cab257e', ctaLabel: 'Get My Email Newsletter' }
     ];
     var startedAt = Date.now();
 
@@ -1337,6 +1364,13 @@ permalink: /
         b.style.setProperty('color', '#fff', 'important');
         b.style.setProperty('border', '0', 'important');
         b.style.setProperty('border-radius', '999px', 'important');
+        if (f.ctaLabel) {
+          if (b.tagName === 'INPUT') {
+            if (b.value !== f.ctaLabel) { b.value = f.ctaLabel; }
+          } else if (b.textContent.trim() !== f.ctaLabel) {
+            b.textContent = f.ctaLabel;
+          }
+        }
       });
     }
 
