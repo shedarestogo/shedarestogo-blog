@@ -1239,6 +1239,19 @@ permalink: /
     .work-hero-content h2{font-size:clamp(2.5rem,11.5vw,3rem);
              letter-spacing:.005em}
   }
+
+  /* ---------- Creator text down another 20% ----------
+     Shaneice loves everything else, so only the distance from
+     the top of the Fresno photo grows, by 20%: desktop
+     clamp(6.5rem,13vh,9.5rem) becomes
+     clamp(7.8rem,15.6vh,11.4rem), and phones 4.75rem becomes
+     5.7rem. The three-line headline, paragraph, and buttons
+     move down together as one block, still centered, with
+     Victoria clear below them. */
+  .work-hero-content{padding-top:clamp(7.8rem,15.6vh,11.4rem)}
+  @media(max-width:860px){
+    .work-hero-content{padding-top:5.7rem}
+  }
 </style>
 <script>(function(w,d,t,h,s,n){w.FlodeskObject=n;var fn=function(){(w[n].q=w[n].q||[]).push(arguments)};w[n]=w[n]||fn;var f=d.getElementsByTagName(t)[0];var v='?v='+Math.floor(new Date().getTime()/(120*1000))*60;var sm=d.createElement(t);sm.async=true;sm.type='module';sm.src=h+s+'.mjs'+v;f.parentNode.insertBefore(sm,f);var sn=d.createElement(t);sn.async=true;sn.noModule=true;sn.src=h+s+'.js'+v;f.parentNode.insertBefore(sn,f)})(window,document,'script','https://assets.flodesk.com','/universal','fd');</script>
 </head>
