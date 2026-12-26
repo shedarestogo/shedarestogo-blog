@@ -859,6 +859,57 @@ permalink: /
     /* Portrait crop aimed at Victoria and the orange tree */
     .work-hero>img{object-position:40% center}
   }
+
+  /* ---------- Dec 25, newsletter slim + Fresno crop ----------
+     Newsletter: a slim strip, words left and the signup form
+     right, no white panel box inside the terracotta band.
+     Creator photo: anchored to the BOTTOM of the frame, so the
+     crop comes off the stone arch at the top and Victoria shows
+     full-length instead of being cut off at the hips. The banner
+     is a touch taller and the words a touch smaller, so the
+     buttons end above her head. */
+  .newsletter-section{padding:1.9rem 0 1.6rem}
+  .insta-band.compact{max-width:64rem;padding:1.35rem 1.9rem;
+             display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+             gap:2rem;align-items:center;text-align:left;
+             border-radius:calc(var(--radius) + .25rem)}
+  .insta-band.compact .eyebrow{font-size:1.35rem;margin:0}
+  .insta-band.compact h2{font-size:clamp(1.45rem,2.6vw,1.8rem);margin:.1rem 0 .35rem}
+  .insta-band.compact p{font-size:.97rem;line-height:1.5;max-width:30rem;margin:0}
+  .insta-band.compact .fd-panel{max-width:none;margin:0;padding:0;
+             background:transparent;box-shadow:none;border-radius:0}
+  .insta-band.compact .fd-loading{padding:.8rem 0;color:var(--ink)}
+  .insta-band.compact .fd-fallback{padding:0}
+  .insta-band.compact .fd-fallback p{margin:.7rem auto 0;text-align:center}
+  .insta-band.compact .fd-retry{color:var(--ink)}
+
+  .work-hero{height:clamp(720px,58vw,1060px)}
+  .work-hero>img{object-position:center 100%}
+  .work-hero-shade{background:linear-gradient(to bottom,
+    rgba(18,45,40,.62) 0%,rgba(18,45,40,.40) 36%,
+    rgba(18,45,40,.10) 54%,rgba(18,45,40,0) 64%)}
+  .work-hero-content{padding-top:clamp(2rem,4.5vh,3rem)}
+  .work-hero-content h2{font-size:clamp(2.5rem,4.6vw,4rem);margin-bottom:.85rem}
+  .work-hero-content p{margin-bottom:1.45rem}
+
+  @media(max-width:860px){
+    .newsletter-section{padding:1.6rem 0 1.35rem}
+    .insta-band.compact{grid-template-columns:minmax(0,1fr);gap:1rem;
+               padding:1.25rem 1.2rem 1.3rem;text-align:center}
+    .insta-band.compact p{margin:0 auto}
+    /* Shorter banner, smaller words, buttons side by side:
+       the whole stack ends above Victoria's head, and the
+       portrait crop keeps her full-length at left with the
+       orange tree at right. */
+    .work-hero{height:min(168vw,680px)}
+    .work-hero>img{object-position:40% 100%}
+    .work-hero-content{padding:2rem 1.1rem 0}
+    .work-hero-content h2{font-size:clamp(2.05rem,10vw,2.6rem);margin-bottom:.65rem}
+    .work-hero-content p{font-size:1rem;line-height:1.5;margin-bottom:1.1rem}
+    .work-hero-content .buttons{flex-direction:row;flex-wrap:nowrap;gap:.6rem}
+    .work-hero-content .btn{flex:1 1 0;width:auto;min-height:50px;
+               padding:.65rem .4rem;font-size:.88rem;white-space:nowrap}
+  }
 </style>
 <script>(function(w,d,t,h,s,n){w.FlodeskObject=n;var fn=function(){(w[n].q=w[n].q||[]).push(arguments)};w[n]=w[n]||fn;var f=d.getElementsByTagName(t)[0];var v='?v='+Math.floor(new Date().getTime()/(120*1000))*60;var sm=d.createElement(t);sm.async=true;sm.type='module';sm.src=h+s+'.mjs'+v;f.parentNode.insertBefore(sm,f);var sn=d.createElement(t);sn.async=true;sn.noModule=true;sn.src=h+s+'.js'+v;f.parentNode.insertBefore(sn,f)})(window,document,'script','https://assets.flodesk.com','/universal','fd');</script>
 </head>
@@ -1035,10 +1086,12 @@ permalink: /
   <section class="newsletter-section" id="newsletter">
     <div class="wrap">
       <div class="insta-band compact">
-        <p class="eyebrow">Join the crew</p>
-        <h2>Get My Email Newsletter</h2>
-        <p>Trip ideas I don&rsquo;t always share on social, first dibs on group trips,
-           my favorite gear recs, and the real costs behind the adventures.</p>
+        <div class="news-copy">
+          <p class="eyebrow">Join the crew</p>
+          <h2>Get My Email Newsletter</h2>
+          <p>Trip ideas I don&rsquo;t always share on social, first dibs on group trips,
+             my favorite gear recs, and the real costs behind the adventures.</p>
+        </div>
         <div class="fd-panel">
           <div id="fd-form-6b2ebc3577121fdd4cab257e"></div>
           <p class="fd-loading" aria-hidden="true"><span class="fd-dot"></span>Opening signup&hellip;</p>
